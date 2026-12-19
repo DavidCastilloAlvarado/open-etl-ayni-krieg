@@ -14,7 +14,9 @@ The dashboard displays daily processed homicide data from this ETL pipeline, upd
 
 ## Overview
 
-**Data Source**: [MINSA - SINADEF Datos Abiertos](https://www.datosabiertos.gob.pe/dataset/informaci%C3%B3n-de-fallecidos-del-sistema-inform%C3%A1tico-nacional-de-defunciones-sinadef-ministerio)
+**Data Source**: [MINSA - REUNIS: Defunciones Registradas](https://www.minsa.gob.pe/reunis/?op=1&niv=1&tbl=1)
+
+![MINSA REUNIS - Defunciones Registradas](doc/reunis_defunciones.png)
 
 **Pipeline**:
 - **Extract**: Downloads the comma-separated CSV from MINSA's public Nextcloud DAV link using a browser `User-Agent`. The URL is configured in `resources/config.yaml`; no hardcoded cookies are used. HTTP failures, HTML/Cloudflare challenge responses, and timeouts now fail fast with a clear error instead of continuing to an empty-file `FileNotFoundError`.
@@ -40,7 +42,8 @@ sinadef-analysis/
 ├── notebooks/              # Exploratory analysis
 │   └── explore_sinadef.ipynb  # Uses the same transforms as the pipeline
 ├── doc/                    # Generated documentation assets
-│   └── homicidios_trends.png
+│   ├── homicidios_trends.png
+│   └── reunis_defunciones.png
 ├── tests/                  # Unit tests
 │   └── test_pipeline.py
 ├── pyproject.toml          # Poetry dependencies
