@@ -2,7 +2,7 @@
 name = "myfirstetl"
 version = "0.1.0"
 description = "First ETL with pandas and scikit-learn"
-authors = ["David Castillo <dcastilloa@uni.pe>"]
+authors = ["Your Name <your.email@example.com>"]
 package-mode = false
 
 [tool.poetry.dependencies]

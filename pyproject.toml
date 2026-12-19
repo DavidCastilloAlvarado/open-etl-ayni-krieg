@@ -2,7 +2,7 @@
 name = "myetlsopensource"
 version = "0.1.0"
 description = "ETL Deployment Platform for Vertex AI"
-authors = ["David Castillo <dcastilloa@uni.pe>"]
+authors = ["Your Name <your.email@example.com>"]
 package-mode = false
 
 [tool.poetry.dependencies]

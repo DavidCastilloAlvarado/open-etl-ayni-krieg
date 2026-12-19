@@ -43,6 +43,10 @@ def filter_and_agg_violent_deaths(df: pd.DataFrame) -> pd.DataFrame:
         "PROYECTIL",
         # "PENETRANTE",
         "PERFOROCONTUSA",
+        "PAF",
+        "PERDIGON",
+        "ARMA E FUEGO",
+        "PROYECTI",
     ]
 
     # Keywords to capture knife/stabbing related causes

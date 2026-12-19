@@ -2,7 +2,7 @@
 name = "sinadef-analysis"
 version = "0.1.0"
 description = "ETL to analyze Sinadef data from datasabiertos.gob.pe https://www.datosabiertos.gob.pe/dataset/informaci%C3%B3n-de-fallecidos-del-sistema-inform%C3%A1tico-nacional-de-defunciones-sinadef-ministerio"
-authors = ["David Castillo"]
+authors = ["Your Name <your.email@example.com>"]
 package-mode = false
 
 [tool.poetry.dependencies]

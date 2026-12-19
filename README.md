@@ -308,7 +308,7 @@ These two values are required for keyless authentication between GitHub Actions 
 ```bash
 export YOUR_PROJECT_ID=$(gcloud config get-value project)
 export YOUR_PROJECT_NUMBER=$(gcloud projects describe ${YOUR_PROJECT_ID} --format="value(projectNumber)")
-export YOUR_GITHUB_REPO="YOUR-USERNAME/YOUR-REPO"  # e.g., "DavidCastilloAlvarado/open-etl-ayni-krieg"
+export YOUR_GITHUB_REPO="YOUR-USERNAME/YOUR-REPO"
 ```
 
 #### 2. Enable Required APIs
