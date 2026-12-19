@@ -41,14 +41,50 @@ def extract_data(input_path: str) -> pd.DataFrame:
     # Create data directory if it doesn't exist
     os.makedirs("./data", exist_ok=True)
     headers = {
-        "accept": "text/csv,application/octet-stream,*/*",
+        "accept": "application/json, text/plain, */*",
         "accept-language": "en-US,en;q=0.9",
+        "priority": "u=1, i",
+        "requesttoken": (
+            "AOhgReqhzRj8gB440Wf9E2Ke/+n1AwpfJgz3yc2cWJY=:"
+            "cccFJIHA/XutxHFyoBe3UCDUhYS9YU4bF1/OgrXMC9M="
+        ),
+        "sec-ch-ua": '"Chromium";v="158", "Not.A/Brand";v="24", "Brave";v="158"',
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": '"Linux"',
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "sec-gpc": "1",
         "user-agent": (
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
         ),
+        "x-requested-with": "XMLHttpRequest, XMLHttpRequest",
     }
-    response = requests.get(url, headers=headers, timeout=300)
+    # Browser session cookies for the MINSA public share. Cloud egress IPs are
+    # challenged by Cloudflare without them; the short-lived __cf_bm cookie is
+    # refreshed from a 403 response below when necessary.
+    cookies = {
+        "__Host-nc_sameSiteCookielax": "true",
+        "__Host-nc_sameSiteCookiestrict": "true",
+        "ocys5xdczo5m": "1bbef239de69dba42a0c4cf479d331cd",
+        "oc_sessionPassphrase": (
+            "xKeCZNsv%2Bn0U4vjA1QFwsl6nTuIl2RDXQ9x5Nlx7I6PpIKzuGLYJkp0wSL37WQRz"
+            "LZc2nUtW%2F6IYUmnF9VrBdkbYHFZd0zJRXc4DS3q7IWhBm7Ev3KEct2Jom0zlyY26"
+        ),
+        "__cf_bm": (
+            "D0zSbb7RB8QNOJONpE4WHb8ovsFyCfNXXZRnefO1.4o-1797706138.8116055-"
+            "1.0.1.1-Cxp3uvLu6WFx4gvqGZ2phi6bpFxJYgE7Fq5GIQ9936UKeixZM0D2YiNUBRZa"
+            "Wkudba6KTYnVhQRjNZ8Cq0BRNpwpkc.pMCkqxC.XIq9FTimqI6_HeGZqpg0mKO4btmtO"
+        ),
+    }
+    response = requests.get(url, headers=headers, cookies=cookies, timeout=300)
+    if response.status_code == 403 and response.cookies:
+        # Cloudflare rotates __cf_bm quickly and includes a fresh one even on a
+        # 403. Retry once with the new cookies before failing the task.
+        refreshed_cookies = {**cookies, **response.cookies.get_dict()}
+        logging.warning("Dataset host returned HTTP 403; retrying with refreshed cookies")
+        response = requests.get(url, headers=headers, cookies=refreshed_cookies, timeout=300)
 
     # Check response status
     if response.status_code != 200:

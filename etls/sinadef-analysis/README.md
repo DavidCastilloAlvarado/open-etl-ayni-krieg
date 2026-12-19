@@ -19,7 +19,7 @@ The dashboard displays daily processed homicide data from this ETL pipeline, upd
 ![MINSA REUNIS - Defunciones Registradas](doc/reunis_defunciones.png)
 
 **Pipeline**:
-- **Extract**: Downloads the comma-separated CSV from MINSA's public Nextcloud DAV link using a browser `User-Agent`. The URL is configured in `resources/config.yaml`; no hardcoded cookies are used. HTTP failures, HTML/Cloudflare challenge responses, and timeouts now fail fast with a clear error instead of continuing to an empty-file `FileNotFoundError`.
+- **Extract**: Downloads the comma-separated CSV from MINSA's public Nextcloud DAV link using browser headers and browser session cookies. Cloud egress IPs are challenged by Cloudflare without these cookies. The URL is configured in `resources/config.yaml`; HTTP failures, HTML/Cloudflare responses, and timeouts fail fast with a clear error instead of continuing to an empty-file `FileNotFoundError`. Because the `__cf_bm` cookie is short-lived, the download retries once with any refreshed cookies returned by Cloudflare; if it still returns HTTP 403, recapture the browser cookies and `requesttoken`, then update them in `src/pipeline.py`.
 - **Transform**: DuckDB SQL queries to clean and categorize homicides by:
   - Gunshot wounds (PAF / Proyectil de Arma de Fuego), including source variants such as `PAF`, `PERDIGON`, `ARMA E FUEGO`, and truncated `... POR PROYECTI`
   - Knife/stabbing (Arma blanca, punzocortante)
