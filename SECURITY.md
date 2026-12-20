@@ -42,6 +42,7 @@ GCP_PROJECT_ID                  # GCP project ID
 GCP_REGION                      # GCP region (e.g., us-central1)
 GCP_BUCKET                      # GCS bucket for pipeline artifacts
 CONTAINER_REGISTRY              # Container registry (e.g., gcr.io)
+SINADEF_PROXY_URL               # Private mTLS proxy URL for sinadef-analysis
 ```
 
 ### Environment Variables (Local Development)
@@ -52,6 +53,7 @@ export GCP_SERVICE_ACCOUNT="your-sa@project.iam.gserviceaccount.com"
 export GCP_BUCKET="your-bucket-name"
 export CONTAINER_REGISTRY="gcr.io"
 export CONTAINER_REGISTRY_PROJECT="your-project-id"
+export SINADEF_PROXY_URL="https://your-mtls-proxy-host:port"
 ```
 
 ### In GitHub Actions
@@ -64,6 +66,7 @@ export CONTAINER_REGISTRY_PROJECT="your-project-id"
     echo "GCP_BUCKET=${{ secrets.GCP_BUCKET }}" >> $GITHUB_ENV
     echo "CONTAINER_REGISTRY=${{ secrets.CONTAINER_REGISTRY }}" >> $GITHUB_ENV
     echo "CONTAINER_REGISTRY_PROJECT=${{ secrets.GCP_PROJECT_ID }}" >> $GITHUB_ENV
+    echo "SINADEF_PROXY_URL=${{ secrets.SINADEF_PROXY_URL }}" >> $GITHUB_ENV
 ```
 
 ## 🛡️ What NOT to Do
@@ -72,6 +75,7 @@ export CONTAINER_REGISTRY_PROJECT="your-project-id"
 - Service account keys (`.json` files)
 - Project IDs, regions, or bucket names
 - Any GCP-specific values
+- Private proxy hostnames or URLs
 - API keys or tokens
 - `.env` files with real values
 

@@ -60,7 +60,13 @@ def create_pipeline_for_etl(etl_name: str, image: str):
                 # Render template if value contains {{ }}
                 if isinstance(value, str) and "{{" in value and "}}" in value:
                     template = Template(value, undefined=StrictUndefined)
-                    value = template.render(**os.environ)
+                    rendered = template.render(**os.environ)
+                    if not rendered.strip():
+                        raise ValueError(
+                            f"ETL parameter '{key}' rendered to an empty value "
+                            f"from template {value!r}"
+                        )
+                    value = rendered
                 arguments.extend([f"--{key.replace('_', '-')}", str(value)])
 
         # Add timeout argument if configured

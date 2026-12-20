@@ -1,6 +1,6 @@
 import logging
 
-from google.cloud import storage
+from google.cloud import secretmanager, storage
 
 # import tweepy
 
@@ -48,6 +48,16 @@ def upload_to_gcs(local_path: str, gcs_path: str):
     blob = bucket.blob(blob_name)
     blob.upload_from_filename(local_path)
     logging.info(f"Successfully uploaded to {gcs_path}")
+
+
+def get_secret_bytes(secret_name: str) -> bytes:
+    """Fetch the latest payload for a Secret Manager version."""
+    client = secretmanager.SecretManagerServiceClient()
+    response = client.access_secret_version(request={"name": secret_name})
+    data = response.payload.data
+    if not data:
+        raise ValueError(f"Secret Manager returned an empty payload for {secret_name}")
+    return data
 
 
 # def post_to_xcom(image_path: str, message: str = ""):

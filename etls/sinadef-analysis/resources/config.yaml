@@ -10,6 +10,10 @@ compute:
 parameters:
   input_path: "https://files.minsa.gob.pe/public.php/dav/files/RjeWiJt2wX3pMdG/SINADEF_DATOS_ABIERTOS.csv"
   output_path: "gs://{{ GCP_BUCKET }}/data/homicidios_detallado.csv"
+  proxy_url: "{{ SINADEF_PROXY_URL }}"
+  proxy_ca_secret: "projects/{{ GCP_PROJECT_ID }}/secrets/peru-proxy-ca/versions/latest"
+  proxy_cert_secret: "projects/{{ GCP_PROJECT_ID }}/secrets/peru-proxy-client-cert/versions/latest"
+  proxy_key_secret: "projects/{{ GCP_PROJECT_ID }}/secrets/peru-proxy-client-key/versions/latest"
 
 retry:
   max_retries: 1

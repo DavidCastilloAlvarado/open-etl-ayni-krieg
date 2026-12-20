@@ -131,6 +131,7 @@ jobs:
           echo "GCP_BUCKET=${{ secrets.GCP_BUCKET }}" >> $GITHUB_ENV
           echo "CONTAINER_REGISTRY=${{ secrets.CONTAINER_REGISTRY }}" >> $GITHUB_ENV
           echo "CONTAINER_REGISTRY_PROJECT=${{ secrets.GCP_PROJECT_ID }}" >> $GITHUB_ENV
+          echo "SINADEF_PROXY_URL=${{ secrets.SINADEF_PROXY_URL }}" >> $GITHUB_ENV
       
       - name: Install deployment dependencies
         run: |

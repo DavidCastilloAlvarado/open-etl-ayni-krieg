@@ -81,6 +81,10 @@ export CONTAINER_REGISTRY="gcr.io"
 export CONTAINER_REGISTRY_PROJECT="your-project-id"
 ```
 
+`sinadef-analysis` additionally requires `SINADEF_PROXY_URL`, the HTTPS URL of
+the mTLS forward proxy. Set it locally as an environment variable or in the
+`SINADEF_PROXY_URL` GitHub secret; do not commit its value.
+
 **Optional**: Create a `.env` file (add to `.gitignore`):
 ```bash
 # .env (never commit this!)
