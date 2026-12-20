@@ -86,7 +86,7 @@ export SINADEF_CSV_PATH=/path/to/SINADEF_DATOS_ABIERTOS.csv
 ## Configuration
 
 Edit `resources/config.yaml` to configure:
-- **Schedule**: `"0 14 * * *"` - Daily at 14:00 UTC (9am UTC-5)
+- **Schedule**: `"0 14 * * 3"` - Every Wednesday at 14:00 UTC (9am UTC-5)
 - **Compute**: 4 CPU, 16Gi memory, 1 hour timeout
 - **Input**: MINSA public DAV CSV URL (`https://files.minsa.gob.pe/public.php/dav/files/RjeWiJt2wX3pMdG/SINADEF_DATOS_ABIERTOS.csv`)
 - **Output**: GCS path with Jinja2 template - `gs://{{ GCP_BUCKET }}/data/homicidios_detallado.csv`
